@@ -9,7 +9,7 @@ test('Login', async ({ page }) => {
 
     await loginPage.goTo();
 
-    await loginPage.login("Admin", "admin123");
+    await loginPage.login(process.env.OHRM_USERNAME!, process.env.OHRM_PASSWORD!);
     await dashboard.verifyDashboardLoaded();
     await expect(page).toHaveURL(/dashboard/);
 
