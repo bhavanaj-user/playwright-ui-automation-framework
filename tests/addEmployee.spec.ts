@@ -5,10 +5,8 @@ import { PIMPage } from '../pages/PIMPage';
 import { AddEmployeePage } from '../pages/AddEmployeePage';
 import employeeData from '../test-data/employeeData.json';
 
-for (const data of employeeData)
-{
-    test (`Add employee - ${data.firstName}`, async({page}) =>
-    {
+for (const data of employeeData) {
+    test(`Add employee - ${data.firstName}`, async ({ page }) => {
         const loginPage = new LoginPage(page);
         const dashboardPage = new DashboardPage(page);
         const pimPage = new PIMPage(page);
@@ -24,13 +22,20 @@ for (const data of employeeData)
 
         await pimPage.clickAddEmployee();
 
-        await addEmployeePage.addEmployee(
+        const uniqueLastName = `${data.lastName}${Date.now()}`;
+        const employeeName = await addEmployeePage.addEmployee(
             data.firstName,
             data.middleName,
-            data.lastName
+            uniqueLastName
         );
 
 
+        await pimPage.navigateToPIM();
+        await pimPage.searchEmployee(employeeName);
+        await pimPage.verifyEmployeeExists(employeeName);
+        await pimPage.deleteEmployee();
+
+
     }
-);
+    );
 }

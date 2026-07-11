@@ -48,7 +48,7 @@ export class PIMPage {
 
         const employeeOption = this.page.getByRole('option', {
             name: employeeName
-        });
+        }).first();
 
         await employeeOption.waitFor();
 
@@ -79,7 +79,6 @@ export class PIMPage {
         await this.employeeNameSearch.clear();
         await this.employeeNameSearch.fill(employeeName);
 
-        // Do NOT wait for or click an autocomplete option
         await this.searchButton.click();
     }
 
