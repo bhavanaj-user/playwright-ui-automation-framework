@@ -89,6 +89,9 @@ npx playwright test --headed
 ```bash
 npx playwright show-report
 ```
+### Sample Test Report
+
+![Playwright HTML report showing all tests passing](docs/test-report.png)
 
 ## Continuous Integration
 
